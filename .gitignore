@@ -1,0 +1,11 @@
+# 拦截所有层级的废料
+**/build/
+**/dist/
+**/__pycache__/
+**/*.spec
+**/*.exe
+
+# 拦截特定的日志和脚本
+**/god_log.txt
+get-pip.py
+setup_python.ps1
