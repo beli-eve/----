@@ -1,0 +1,113 @@
+<!--
+造神计划 V4.0 - 纯静态网页端
+技术栈：HTML + CSS + JavaScript
+风格：暗黑极客风
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>造神计划 V4.0 | God Plan</title>
+    <!-- 引入外部样式表 -->
+    <link rel="stylesheet" href="style.css">
+    <!-- 引入 Google Fonts 等宽字体 -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 背景动画粒子 -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- 主容器 -->
+    <div class="container">
+        <!-- 页面头部 -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <h1>造神计划 <span class="version">V4.0</span></h1>
+            </div>
+            <p class="subtitle">GOD PLAN SYSTEM // TERMINAL ACCESS</p>
+            <div class="status-bar">
+                <span class="status-dot"></span>
+                <span class="status-text">SYSTEM ONLINE</span>
+            </div>
+        </header>
+
+        <!-- 打卡区域 -->
+        <section class="punch-section">
+            <div class="section-header">
+                <span class="section-tag">[EXECUTE]</span>
+                <h2>执行打卡</h2>
+            </div>
+            
+            <!-- 任务列表 -->
+            <div class="task-grid" id="taskGrid">
+                <!-- 任务项将通过 JavaScript 动态生成 -->
+            </div>
+            
+            <!-- 打卡按钮 -->
+            <button class="punch-btn" id="punchBtn" onclick="executePunch()">
+                <span class="btn-icon">▶</span>
+                <span class="btn-text">执行打卡</span>
+                <span class="btn-glitch"></span>
+            </button>
+        </section>
+
+        <!-- 统计面板 -->
+        <section class="stats-section">
+            <div class="section-header">
+                <span class="section-tag">[ANALYTICS]</span>
+                <h2>数据统计</h2>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="totalDays">0</div>
+                    <div class="stat-label">总天数</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="totalTasks">0</div>
+                    <div class="stat-label">总任务</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="successRate">0%</div>
+                    <div class="stat-label">成功率</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 历史战报区域 -->
+        <section class="history-section">
+            <div class="section-header">
+                <span class="section-tag">[ARCHIVE]</span>
+                <h2>历史战报</h2>
+                <button class="refresh-btn" onclick="loadHistory()">
+                    <span>⟳</span> 刷新
+                </button>
+            </div>
+            
+            <!-- 历史记录列表 -->
+            <div class="history-list" id="historyList">
+                <!-- 历史记录将通过 JavaScript 动态渲染 -->
+                <div class="loading-text">正在连接服务器...</div>
+            </div>
+        </section>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <p>造神计划 V4.0 // POWERED BY PYTHON FASTAPI</p>
+            <p class="footer-time" id="currentTime">--:--:--</p>
+        </footer>
+    </div>
+
+    <!-- 提示弹窗 -->
+    <div class="toast" id="toast">
+        <div class="toast-content">
+            <span class="toast-icon">✓</span>
+            <span class="toast-message" id="toastMessage">操作成功</span>
+        </div>
+    </div>
+
+    <!-- 引入 JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
